@@ -25,12 +25,9 @@ import org.springframework.web.client.RestTemplate;
  */
 @Service
 public class ApiService {
-    private final RestTemplate restTemplate;
-    private final String BASE_URL = "http://localhost:9000";
+    private RestTemplate restTemplate = new RestTemplate();
+    private final String BASE_URL = "http://localhost:3333";
     
-    public ApiService(RestTemplate restTemplate){
-        this.restTemplate = restTemplate;
-    }
     
     public List<EditalDTO> listarEditais(String token){
         HttpHeaders headers = new HttpHeaders();
@@ -42,11 +39,12 @@ public class ApiService {
     }
     
     public String logar(UserRequestDTO user){
-        HttpHeaders headers = new HttpHeaders();
-        HttpEntity entity = new HttpEntity(headers);
+           HttpEntity<UserRequestDTO> body = new HttpEntity(
+                user);
         
         return restTemplate.exchange(BASE_URL + "/api/auth/logar",
-                HttpMethod.POST, entity, new ParameterizedTypeReference<String>(){}).getBody();
+                HttpMethod.POST, body,String.class
+                ).getBody();
     }
     
     public String registrarUsuario(UserDTO user){
