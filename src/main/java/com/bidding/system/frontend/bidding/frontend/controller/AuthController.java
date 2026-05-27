@@ -53,7 +53,7 @@ public class AuthController {
             session.setAttribute("token", token);
             return "redirect:/editais";
         }catch(Exception e){
-            return "logar?error=true";
+            return "redirect:/login?error=true";
         }
     }
     

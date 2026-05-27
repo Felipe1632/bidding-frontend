@@ -23,13 +23,13 @@ public class AuthRestClientService {
    
        public AuthRestClientService() {
         this.restClient = RestClient.builder()
-                .baseUrl("http://localhost:8080/api")
+                .baseUrl("http://localhost:9000/api")
                 .build();
     }
        
    public String logar(UserRequestDTO user){
        return restClient.post()
-       .uri("/autenticar/logar")
+       .uri("/auth/logar")
                .body(user)
                .retrieve()
                .body(String.class);
@@ -40,7 +40,7 @@ public class AuthRestClientService {
         String retorno = 
             restClient
                 .post()
-                .uri("/autenticar/registrar")
+                .uri("/auth/registrar")
                 .body(user)
                 .retrieve()
                 .body(String.class);
