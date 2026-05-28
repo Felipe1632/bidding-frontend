@@ -9,6 +9,8 @@ import com.bidding.system.frontend.bidding.frontend.dto.UserDTO;
 import com.bidding.system.frontend.bidding.frontend.dto.UserRequestDTO;
 import java.util.Arrays;
 import java.util.List;
+import org.springframework.http.HttpEntity;
+import org.springframework.http.HttpHeaders;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
 
@@ -55,15 +57,15 @@ public class AuthRestClientService {
 
         return Arrays.asList(editais);
     }
-//           public String criarEdital(EditalDTO edital, String token){
-//        HttpHeaders headers = new HttpHeaders();
-//        headers.setBearerAuth(token);
-//        HttpEntity entity = new HttpEntity(edital,headers);
-//        
-//        return restTemplate.exchange(BASE_URL + "/api/auth/edital",
-//                HttpMethod.POST, entity, String.class).getBody();
-//    }
-//    
+           public void criarEdital(EditalDTO edital, String token){
+           String retorno = restClient.post()
+                   .uri("/editais")
+                   .header("Authorization", "Bearer " + token)
+                   .retrieve()
+                   .body(String.class);
+
+           }
+    
 //    public String registrarLance(@RequestParam Long editalId, @RequestBody LanceDTO lance, String token){
 //        HttpHeaders headers = new HttpHeaders();
 //        headers.setBearerAuth(token);

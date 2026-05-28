@@ -28,15 +28,12 @@ public class AuthController {
     @Autowired
     private AuthRestClientService restService;
     
+    @GetMapping("/inicio")
+    public String home(HttpSession session) {
+    return "inicio";  
+}
     
-    @GetMapping("/")
-    public String home(
-            HttpSession session
-    ) {
-        return "index";
-    }
-    
-        @GetMapping("/login")
+    @GetMapping("/login")
     public String login(
         Model model
     ) {
@@ -51,7 +48,7 @@ public class AuthController {
         try{
             String token = restService.logar(credenciais);
             session.setAttribute("token", token);
-            return "redirect:/editais";
+            return "redirect:/inicio";
         }catch(Exception e){
             return "redirect:/login?error=true";
         }
