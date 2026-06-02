@@ -22,20 +22,16 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
     <form th:action="@{/logar}" th:object="${credenciais}" method="post">
         <div class="mb-3">
             <label class="form-label small text-secondary">E-mail</label>
-            <input type="email" placeholder="seu@email.com"
+            <input type="email" placeholder="seu@email.com" class="w-100 mb-4 form-control"
                    th:field="*{email}"
-                   th:class="${#fields.hasErrors('email')} ? 'form-control is-invalid' : 'form-control'" />
-            <div th:if="${#fields.hasErrors('email')}" class="invalid-feedback">[[${#fields.errors('email')}]]</div>
         </div>
 
         <div class="mb-4">
             <label class="form-label small text-secondary">Senha</label>
-            <input type="password" placeholder=""
+            <input type="password" placeholder="" class="w-100 mb-4 form-control"
                    th:field="*{senha}"
-                   th:class="${#fields.hasErrors('senha')} ? 'form-control is-invalid' : 'form-control'" />
-            <div th:if="${#fields.hasErrors('senha')}" class="invalid-feedback">[[${#fields.errors('senha')}]]</div>
         </div>
-
+        
         <button type="submit" class="btn btn-primary w-100">Entrar</button>
     </form>
 
