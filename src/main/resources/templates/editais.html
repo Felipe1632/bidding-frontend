@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html xmlns="https://www.thymeleaf.org">
+    <head>
+        <title>Lista de Editais</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+            <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&display=swap" rel="stylesheet">
+    </head>
+    <body>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th scope="col">id</th>
+                    <th scope="col">titulo</th>
+                    <th scope="col">descricao</th>
+                    <th scope="col">data fechamnto</th>
+                    <th scope="col">status</th>
+                     </tr>
+                    </thead>
+                    <tbody>
+                      <tbody>
+                
+                    <tr th:each="edital : ${editais}">
+                        <td th:text="${edital.id}"></td>
+                        <td th:text="${edital.titulo}"></td>
+                        <td th:text="${edital.descricao}"></td>
+                        <td th:text="${edital.dataFechamento}"></td>
+                        <td th:text="${edital.status}"></td>
+                </tr>
+            </tbody>  
+        </table>
+    </body>
+</html>

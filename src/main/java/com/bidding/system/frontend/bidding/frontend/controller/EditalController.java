@@ -16,35 +16,40 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
 
 /**
  *
  * @author Aluno
  */
 @Controller
+@RequestMapping("/editais")
 public class EditalController {
     
     @Autowired
     private AuthRestClientService restService;
-
-    @GetMapping("/editais")
-    public List<EditalDTO> listarEditais(HttpSession session){
+    
+    @GetMapping("/list")
+    public  String listarEditais(HttpSession session, Model model){
         try{
             String token = (String) session.getAttribute("token");
-            return restService.listarEditais(token);
+            List<EditalDTO> editais = restService.listarEditais(token);           
+            model.addAttribute("edital", editais);
+            return "editais/list";
        }catch(Exception e){
-           return new ArrayList(); 
+           model.addAttribute("editais", new ArrayList<>());
+           return "editais/list";
        }
    }
     
-    @GetMapping("/editais/criar")
+    @GetMapping("/criar")
     public String criarEdital(EditalDTO edital, HttpSession session, Model model){
         EditalDTO newEdital = new EditalDTO();
         model.addAttribute("edital", newEdital);
         return "editais-criar";
     }
     
-    @PostMapping("/editais/criar")
+    @PostMapping("/criar")
     public String mandarEdital(@ModelAttribute EditalDTO edital, HttpSession session){
         String token = (String) session.getAttribute("token");
         restService.criarEdital(edital, token);

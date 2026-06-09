@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html xmlns="https://www.thymeleaf.org">
+    <head>
+        <title>TODO supply a title</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+    <body>
+        <!<!-- HEADER fragment -->
+        <header th:fragment="layout">
+            <nav>
+                <ul class="nav justify-content-between p-3 bg-dark m-2">
+                    <li class="nav-item">
+                        <a class="nav-link" href="http://localhost:8082/inicio">Pagina Inicial</a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="http://localhost:8082/editais/list">Editais</a>
+                    </li>
+                    </li>
+                    <a>
+                        <button class="btn btn-danger"> 
+                            <a class="btn btn-danger" href="http://localhost:8082/login" role="button">Sair</a>
+                        </button>
+                    </a>
+                </ul>
+            </nav> 
+        </header>
+    </body>
+</html>
