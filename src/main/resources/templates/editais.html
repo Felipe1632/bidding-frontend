@@ -1,38 +1,47 @@
-<!DOCTYPE html>
-<!--
-Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
-Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
--->
-<html xmlns="https://www.thymeleaf.org">
-    <head>
-        <title>Lista de Editais</title>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-            <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
-            <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&display=swap" rel="stylesheet">
-    </head>
-    <body>
-        <table class="table">
-            <thead>
-                <tr>
-                    <th scope="col">id</th>
-                    <th scope="col">titulo</th>
-                    <th scope="col">descricao</th>
-                    <th scope="col">data fechamnto</th>
-                    <th scope="col">status</th>
-                     </tr>
+<html xmlns:th="https://www.thymeleaf.org">
+<head>
+    <title>Lista de Editais</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-light min-vh-100 d-flex flex-column">
+<div th:replace="~{fragments/layout :: layout}"></div>
+<body class="bg-light min-vh-100">
+
+    <div class="container mt-5">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h3 class="mb-0">Lista de Editais</h3>
+            </div>
+
+            <div class="card-body">
+                <table class="table table-striped table-hover">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>ID</th>
+                            <th>Título</th>
+                            <th>Descrição</th>
+                            <th>Data Fechamento</th>
+                            <th>Status</th>
+                        </tr>
                     </thead>
+
                     <tbody>
-                      <tbody>
-                
-                    <tr th:each="edital : ${editais}">
-                        <td th:text="${edital.id}"></td>
-                        <td th:text="${edital.titulo}"></td>
-                        <td th:text="${edital.descricao}"></td>
-                        <td th:text="${edital.dataFechamento}"></td>
-                        <td th:text="${edital.status}"></td>
-                </tr>
-            </tbody>  
-        </table>
-    </body>
+                        <tr th:each="edital : ${editais}">
+                            <td th:text="${edital.id}"></td>
+                            <td th:text="${edital.titulo}"></td>
+                            <td th:text="${edital.descricao}"></td>
+                            <td th:text="${edital.data_fechamento}"></td>
+                            <td th:text="${edital.status}"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</body>
 </html>

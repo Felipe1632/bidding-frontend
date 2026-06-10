@@ -1,4 +1,3 @@
-<!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
     <title>Início</title>
@@ -10,14 +9,14 @@
 <body class="bg-light min-vh-100 d-flex flex-column">
 <div th:replace="~{fragments/layout :: layout}"></div>
     <!-- Topo -->
-    <div class="d-flex justify-content-between align-items-center px-4 py-3">
+    <div class="d-flex justify-content-center align-items-center px-4 py-3 ">
         <h2 style="font-family: 'Poppins', sans-serif; font-size: 35px; font-weight: bold; color: blue;" class="mb-0">
             Sistema de Licitações
         </h2>
     </div>
 
     <!-- Cards centrais -->
-    <div class="flex-grow-1 d-flex align-items-center justify-content-center gap-4 flex-wrap p-4">
+    <div class="flex-grow-1 d-flex justify-content-center gap-4 flex-wrap p-4">
 
         <a th:href="@{/editais/novo}" class="text-decoration-none">
             <div class="card border-0 shadow-sm p-4 text-center d-flex align-items-center justify-content-center shadow-lg p-3 mb-5 bg-white rounded"

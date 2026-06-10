@@ -26,7 +26,7 @@ import org.springframework.web.client.RestTemplate;
 @Service
 public class ApiService {
     private RestTemplate restTemplate = new RestTemplate();
-    private final String BASE_URL = "http://localhost:3333";
+    private final String BASE_URL = "http://localhost:9000";
     
     
     public List<EditalDTO> listarEditais(String token){

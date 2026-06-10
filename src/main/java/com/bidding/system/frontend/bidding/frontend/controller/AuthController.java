@@ -47,6 +47,8 @@ public class AuthController {
     public String logar(UserRequestDTO credenciais, HttpSession session){
         try{
             String token = restService.logar(credenciais);
+            System.out.println("TOKEN RECEBIDO:");
+            System.out.println(token);
             session.setAttribute("token", token);
             return "redirect:/inicio";
         }catch(Exception e){

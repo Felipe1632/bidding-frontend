@@ -30,26 +30,31 @@ public class EditalController {
     private AuthRestClientService restService;
     
     @GetMapping("/list")
-    public  String listarEditais(HttpSession session, Model model){
+    public String listarEditais(HttpSession session, Model model){
         try{
             String token = (String) session.getAttribute("token");
-            List<EditalDTO> editais = restService.listarEditais(token);           
-            model.addAttribute("edital", editais);
-            return "editais/list";
+            System.out.println(token);
+            List<EditalDTO> editais = restService.listarEditais(token);
+            System.out.println(editais.size());
+            model.addAttribute("editais", editais);
+            return "editais";
        }catch(Exception e){
+            
            model.addAttribute("editais", new ArrayList<>());
-           return "editais/list";
+           e.printStackTrace();
+           return "redirect:/login";
+           
        }
    }
     
-    @GetMapping("/criar")
+    @GetMapping("/novo")
     public String criarEdital(EditalDTO edital, HttpSession session, Model model){
         EditalDTO newEdital = new EditalDTO();
         model.addAttribute("edital", newEdital);
         return "editais-criar";
     }
     
-    @PostMapping("/criar")
+    @PostMapping("/novo")
     public String mandarEdital(@ModelAttribute EditalDTO edital, HttpSession session){
         String token = (String) session.getAttribute("token");
         restService.criarEdital(edital, token);

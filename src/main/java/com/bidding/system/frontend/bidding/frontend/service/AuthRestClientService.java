@@ -25,13 +25,13 @@ public class AuthRestClientService {
    
        public AuthRestClientService() {
         this.restClient = RestClient.builder()
-                .baseUrl("http://localhost:9000/api")
+                .baseUrl("http://localhost:9000")
                 .build();
     }
        
    public String logar(UserRequestDTO user){
        return restClient.post()
-       .uri("/auth/logar")
+       .uri("/api/auth/logar")
                .body(user)
                .retrieve()
                .body(String.class);
@@ -50,7 +50,7 @@ public class AuthRestClientService {
        
        public List<EditalDTO> listarEditais(String token) {
         EditalDTO[] editais = restClient.get()
-                .uri("/editais")
+                .uri("/editais/list")
                 .header("Authorization", "Bearer " + token)
                 .retrieve()
                 .body(EditalDTO[].class);
@@ -59,7 +59,7 @@ public class AuthRestClientService {
     }
            public void criarEdital(EditalDTO edital, String token){
            String retorno = restClient.post()
-                   .uri("/editais")
+                   .uri("/editais/novo")
                    .header("Authorization", "Bearer " + token)
                    .retrieve()
                    .body(String.class);
